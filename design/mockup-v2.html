@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>Kathiresan S — Portfolio Design Preview v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#07080c;--bg2:#0b0d13;--card:#0f1118;--card2:#141722;
+  --line:rgba(255,255,255,.065);--line2:rgba(255,255,255,.11);
+  --text:#eceef4;--muted:#8a91a6;--dim:#596075;
+  --acc:#8b7cff;--acc2:#22d3ee;
+  --ng:#ff3b5c;--net:#9b6bff;--node:#5fd068;--db:#38bdf8;--ok:#34d399;--warn:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;width:1440px;margin:0 auto;overflow-x:hidden}
+.mono{font-family:"JetBrains Mono",Consolas,monospace}
+.wrap{width:1200px;margin:0 auto;position:relative}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+a{color:inherit;text-decoration:none}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* annotations that explain motion in a still image */
+.anno{position:absolute;z-index:20;display:inline-flex;align-items:center;gap:6px;font:600 10.5px "JetBrains Mono",monospace;color:#c4b5fd;background:rgba(20,16,40,.9);border:1px dashed rgba(167,139,250,.55);padding:4px 9px;border-radius:7px;white-space:nowrap;letter-spacing:.2px}
+.anno::before{content:"";width:6px;height:6px;border-radius:50%;background:#a78bfa;box-shadow:0 0 8px #a78bfa}
+
+/* NAV */
+.progress{position:absolute;top:0;left:0;height:2px;width:22%;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:30;box-shadow:0 0 12px var(--acc)}
+nav{position:relative;z-index:10;border-bottom:1px solid var(--line);background:rgba(7,8,12,.72);backdrop-filter:blur(14px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px}
+.logo .mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:conic-gradient(from 200deg,var(--acc),var(--acc2),var(--acc));color:#07080c;font-weight:900;font-size:13.5px;position:relative}
+.logo small{display:block;font-size:11.5px;color:var(--dim);font-weight:500}
+.links{display:flex;gap:6px;font-size:14px;color:var(--muted);padding:5px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015)}
+.links a{padding:7px 14px;border-radius:8px}
+.links a.on{color:var(--text);background:rgba(255,255,255,.06)}
+.navr{display:flex;align-items:center;gap:10px}
+.kbar{display:flex;align-items:center;gap:10px;height:38px;padding:0 8px 0 12px;border:1px solid var(--line2);border-radius:10px;color:var(--dim);font-size:13px;width:200px}
+.kbar kbd{margin-left:auto;font:600 11px "JetBrains Mono";color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:2px 6px;background:rgba(255,255,255,.03)}
+.iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 21px;border-radius:12px;font-size:14.5px;font-weight:600;position:relative}
+.btn.primary{background:var(--text);color:#07080c;box-shadow:0 10px 40px -10px rgba(139,124,255,.7)}
+.btn.ghost{border:1px solid var(--line2);background:rgba(255,255,255,.025)}
+.btn.sm{height:38px;padding:0 15px;font-size:13px;border-radius:10px}
+.btn.grad{background:linear-gradient(135deg,var(--acc),#6d5dfc);color:#fff;box-shadow:0 8px 30px -8px rgba(139,124,255,.8)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:88px 0 70px}
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 65% 60% at 50% 35%,#000 20%,transparent 75%)}
+.aurora{position:absolute;border-radius:50%;filter:blur(100px)}
+.au1{width:620px;height:420px;background:rgba(139,124,255,.22);top:-160px;left:240px;animation:drift 14s ease-in-out infinite alternate}
+.au2{width:520px;height:420px;background:rgba(34,211,238,.12);top:120px;right:-140px;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(80px,40px) scale(1.15)}}
+.hero .wrap{display:grid;grid-template-columns:1fr 600px;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-size:13px;color:#cdd2e0}
+.pill .tagn{background:rgba(52,211,153,.12);color:#6ee7b7;font-weight:600;border-radius:999px;padding:3px 9px;font-size:11.5px;display:flex;align-items:center;gap:6px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);position:relative}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ok);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(1.8)}}
+h1{font-size:76px;line-height:.98;letter-spacing:-3px;font-weight:900;margin-top:26px}
+h1 .l2{display:block;background:linear-gradient(100deg,#fff 10%,#d9d3ff 40%,var(--acc) 70%,var(--acc2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin-top:24px;font-size:19px;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.role .typed{font-family:"JetBrains Mono";color:var(--text);font-weight:600;padding:4px 10px;border-radius:8px;background:rgba(155,107,255,.12);border:1px solid rgba(155,107,255,.3)}
+.caret{display:inline-block;width:2px;height:20px;background:var(--acc);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{margin-top:22px;font-size:17px;line-height:1.72;color:var(--muted);max-width:560px}
+.lead b{color:var(--text);font-weight:600}
+.trio{display:flex;gap:8px;margin-top:26px}
+.tchip{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 12px 7px 7px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.02)}
+.tchip .b{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font:800 9.5px "JetBrains Mono";color:#fff}
+.ctas{display:flex;gap:12px;margin-top:34px}
+.socials{display:flex;align-items:center;gap:10px;margin-top:30px}
+.socials span{width:40px;height:40px;border-radius:11px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--muted)}
+.socials em{font-style:normal;font-size:13px;color:var(--dim);margin-left:8px}
+
+/* architecture visual */
+.arch{position:relative;height:500px;border-radius:22px;background:linear-gradient(180deg,rgba(20,22,32,.9),rgba(12,13,19,.9));border:1px solid var(--line2);box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden}
+.arch::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,rgba(139,124,255,.9) 80%,rgba(34,211,238,.9) 88%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--ang:360deg}}
+.ahead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.ahead .live{display:flex;align-items:center;gap:6px;color:#6ee7b7;font-weight:700;font-size:10.5px;letter-spacing:1px}
+.ahead .req{margin-left:auto;font-family:"JetBrains Mono";font-size:11.5px}
+.ahead .req b{color:var(--ok)}
+.ahead .req .m{color:var(--acc2);font-weight:700}
+.stage{position:absolute;left:20px;top:58px;width:560px;height:430px}
+.stage svg.wires{position:absolute;inset:0}
+.tier{position:absolute;font:600 9.5px "JetBrains Mono";color:var(--dim);letter-spacing:1.5px}
+.node{position:absolute;display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:13px;background:#12141d;border:1px solid var(--line2);box-shadow:0 10px 30px -12px rgba(0,0,0,.8)}
+.node .b{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:800 10.5px "JetBrains Mono";color:#fff;flex-shrink:0}
+.node b{font-size:13.5px;display:block}
+.node small{font-size:11px;color:var(--muted)}
+.node.glow-ng{border-color:rgba(255,59,92,.45);box-shadow:0 0 0 4px rgba(255,59,92,.06),0 0 40px -10px rgba(255,59,92,.6)}
+.node.glow-net{border-color:rgba(155,107,255,.5);box-shadow:0 0 0 4px rgba(155,107,255,.07),0 0 40px -10px rgba(155,107,255,.7)}
+.node.glow-node{border-color:rgba(95,208,104,.4);box-shadow:0 0 0 4px rgba(95,208,104,.05),0 0 40px -12px rgba(95,208,104,.6)}
+.dbn{position:absolute;width:118px;text-align:center;padding:9px 6px;border-radius:11px;background:#10121a;border:1px solid var(--line2);font-size:12px;font-weight:600}
+.dbn small{display:block;font:500 10px "JetBrains Mono";color:var(--dim);margin-top:2px}
+.wlabel{position:absolute;font:600 10px "JetBrains Mono";padding:4px 8px;border-radius:6px;background:rgba(7,8,12,.92);border:1px solid var(--line2);color:var(--warn);display:flex;align-items:center;gap:5px}
+.float{position:absolute;display:flex;align-items:center;gap:11px;padding:11px 15px;border-radius:14px;background:rgba(16,18,26,.94);border:1px solid var(--line2);backdrop-filter:blur(8px);box-shadow:0 24px 48px -20px rgba(0,0,0,.95);z-index:5;animation:bob 5s ease-in-out infinite}
+.float .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.float b{display:block;font-size:16px;font-weight:800}
+.float span{font-size:11.5px;color:var(--muted)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* MARQUEE */
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;position:relative;height:64px;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mtrack{display:flex;gap:44px;white-space:nowrap;animation:mq 40s linear infinite;padding-left:40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mtrack span{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#a7adbf}
+.mtrack i{width:8px;height:8px;border-radius:2px;transform:rotate(45deg);display:block}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin-top:0}
+.stat{padding:40px 0 40px 30px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat b{font-size:46px;font-weight:900;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.stat b em{font-style:normal;background:linear-gradient(var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat p{color:var(--muted);font-size:13.5px;margin-top:4px}
+
+/* SECTIONS */
+section{padding:100px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:600 12px "JetBrains Mono";color:var(--acc);letter-spacing:.6px;text-transform:uppercase;padding:6px 11px;border-radius:8px;background:rgba(139,124,255,.08);border:1px solid rgba(139,124,255,.2)}
+h2{font-size:48px;letter-spacing:-2px;font-weight:800;margin-top:18px;line-height:1.06}
+h2 .m{color:var(--dim)}
+.sub{color:var(--muted);font-size:16.5px;margin-top:14px;max-width:640px;line-height:1.7}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative;overflow:hidden}
+.card.spot{border-color:rgba(139,124,255,.35)}
+.card.spot::after{content:"";position:absolute;width:420px;height:420px;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(139,124,255,.16),transparent 60%);pointer-events:none}
+.cardh{display:flex;align-items:center;gap:12px}
+.cardh .b{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font:800 11px "JetBrains Mono";color:#fff}
+.cardh h3{font-size:18px;letter-spacing:-.3px}
+.cardh small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.badge{margin-left:auto;font:600 10.5px "JetBrains Mono";padding:4px 9px;border-radius:999px;letter-spacing:.3px}
+.badge.prod{background:rgba(52,211,153,.1);color:#6ee7b7;border:1px solid rgba(52,211,153,.25)}
+.badge.hands{background:rgba(155,107,255,.12);color:#c4b5fd;border:1px solid rgba(155,107,255,.3)}
+.cp{color:var(--muted);font-size:14px;line-height:1.65;margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-size:12px;padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.035);border:1px solid var(--line);color:#c5cad8}
+.metric{display:flex;gap:10px;margin-top:16px}
+.metric div{flex:1;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+.metric b{display:block;font-size:20px;font-weight:800;letter-spacing:-.6px}
+.metric span{font-size:11.5px;color:var(--muted)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:50px}
+.s3{grid-column:span 3}.s2{grid-column:span 2}.s4{grid-column:span 4}
+.code{margin-top:16px;border-radius:12px;background:#0a0b10;border:1px solid var(--line);padding:14px 16px;font:12px/1.8 "JetBrains Mono";color:#c9cfdd}
+.k{color:#c4a7ff}.ty{color:#5eead4}.st{color:#fcd34d}.fn{color:#7dd3fc}.cm{color:#566074;font-style:italic}.at{color:#f9a8d4}
+.layers{display:flex;align-items:center;gap:6px;margin-top:16px;flex-wrap:nowrap}
+.layer{flex:1;text-align:center;padding:12px 6px;border-radius:11px;background:#12141d;border:1px solid var(--line2);font-size:12px;font-weight:600;position:relative}
+.layer small{display:block;font:500 9.5px "JetBrains Mono";color:var(--dim);margin-top:3px}
+.layer.hl{border-color:rgba(155,107,255,.5);background:rgba(155,107,255,.08)}
+.arr{color:var(--dim);font-size:13px}
+.eps{margin-top:16px;display:flex;flex-direction:column;gap:7px}
+.ep{display:flex;align-items:center;gap:10px;font:12px "JetBrains Mono";padding:8px 11px;border-radius:9px;background:#0b0c12;border:1px solid var(--line)}
+.ep .mt{font-weight:700;font-size:10.5px;width:50px;text-align:center;padding:3px 0;border-radius:5px}
+.get{background:rgba(56,189,248,.12);color:#7dd3fc}.post{background:rgba(52,211,153,.12);color:#6ee7b7}.put{background:rgba(251,191,36,.12);color:#fcd34d}.del{background:rgba(248,113,113,.12);color:#fca5a5}
+.ep .lock{margin-left:auto;color:var(--warn)}
+.rbac{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin-top:18px}
+.rb{padding:12px;border-radius:12px;background:#0b0c12;border:1px solid var(--line);font:11.5px/1.6 "JetBrains Mono"}
+.rb .h{font:600 10px Inter;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.dots{display:flex;gap:5px;margin-top:14px}
+.dots i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--acc),var(--acc2));display:block}
+.pipe{display:flex;align-items:center;gap:8px;margin-top:20px}
+.stage-b{flex:1;padding:14px;border-radius:12px;background:#0b0c12;border:1px solid var(--line);position:relative;overflow:hidden}
+.stage-b b{font-size:13px;display:flex;align-items:center;gap:7px}
+.stage-b small{font:11px "JetBrains Mono";color:var(--dim);display:block;margin-top:4px}
+.stage-b .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.06);margin-top:12px;overflow:hidden}
+.stage-b .bar i{display:block;height:100%;background:var(--ok);border-radius:2px}
+.stage-b.run{border-color:rgba(34,211,238,.4)}
+.stage-b.run .bar i{background:var(--acc2);animation:load 2.4s ease-in-out infinite}
+@keyframes load{from{width:0}to{width:100%}}
+.ok{color:var(--ok)}
+
+/* experience */
+.exp{display:grid;grid-template-columns:320px 1fr;gap:56px;margin-top:50px}
+.sticky{position:relative}
+.tl{position:relative;padding-left:44px}
+.tl::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--line2)}
+.tl::after{content:"";position:absolute;left:11px;top:10px;height:58%;width:2px;background:linear-gradient(var(--acc),var(--acc2));box-shadow:0 0 14px var(--acc)}
+.job{position:relative;margin-bottom:22px}
+.job .nd{position:absolute;left:-44px;top:28px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);display:grid;place-items:center;z-index:2}
+.job .nd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.job.past .nd{border-color:var(--acc2)}.job.past .nd::after{background:var(--acc2)}
+.jt{display:flex;justify-content:space-between;align-items:flex-start}
+.jt h3{font-size:20px;letter-spacing:-.3px}
+.jt .co{color:var(--acc);font-weight:600;margin-top:5px;font-size:14.5px}
+.job.past .jt .co{color:var(--acc2)}
+.jt .when{text-align:right;font:500 12.5px "JetBrains Mono";color:var(--muted)}
+.jt .when .now{display:inline-block;margin-top:6px;font:600 10.5px Inter;color:#6ee7b7;background:rgba(52,211,153,.1);padding:3px 8px;border-radius:999px}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:18px}
+ul.pts li{position:relative;padding-left:20px;color:#b4bacb;font-size:14.3px;line-height:1.6}
+ul.pts li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
+.job.past ul.pts li::before{background:var(--acc2)}
+ul.pts b{color:var(--text);font-weight:600}
+.stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.stack span{font:500 11px "JetBrains Mono";padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.04);color:var(--muted)}
+.side .card{padding:22px}
+.side .card+.card{margin-top:14px}
+.ring{position:relative;width:108px;height:108px}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:24px;text-align:center;line-height:1}
+.ring .v small{display:block;font:600 10px Inter;color:var(--muted);margin-top:4px}
+
+/* projects */
+.feat{display:grid;grid-template-columns:1fr 1.05fr;gap:0;margin-top:50px;padding:0;border-color:rgba(155,107,255,.28)}
+.feat .l{padding:38px}
+.feat .r{padding:30px;background:radial-gradient(circle at 80% 0%,rgba(155,107,255,.18),transparent 60%),#0b0c12;border-left:1px solid var(--line)}
+.feat h3{font-size:30px;letter-spacing:-1px;margin-top:16px}
+.swag{border-radius:14px;border:1px solid var(--line2);background:#0e1017;overflow:hidden}
+.swag .top{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);font:12px "JetBrains Mono";color:var(--muted)}
+.swag .top i{width:8px;height:8px;border-radius:50%;display:block;background:#2b3040}
+.swag .body{padding:14px}
+.resp{margin-top:10px;border-radius:10px;background:#090a0f;border:1px solid var(--line);padding:12px 14px;font:11.5px/1.7 "JetBrains Mono";color:#aab1c4}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.pv{height:150px;border-radius:14px;margin:-6px -6px 4px;border:1px solid var(--line);position:relative;overflow:hidden;padding:14px}
+.blk{height:7px;border-radius:4px;background:#232837;display:block}
+.bars{display:flex;align-items:flex-end;gap:6px;height:84px;margin-top:10px}
+.bars i{flex:1;border-radius:3px 3px 0 0;display:block;background:linear-gradient(var(--acc2),rgba(34,211,238,.15));transform-origin:bottom;animation:grow 3s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleY(.6)}}
+.pc h4{font-size:17px;margin-top:14px;letter-spacing:-.3px}
+.pc .ptag{font:600 10.5px "JetBrains Mono";color:var(--dim);letter-spacing:.8px;text-transform:uppercase;margin-top:14px}
+.pnote{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#fcd34d;background:rgba(251,191,36,.06);border:1px dashed rgba(251,191,36,.35);padding:8px 13px;border-radius:10px}
+
+/* impact */
+.imp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.imp .wide{grid-column:span 2}
+.al{font:600 11px "JetBrains Mono";color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.an{font-size:44px;font-weight:900;letter-spacing:-2px;margin-top:12px;font-variant-numeric:tabular-nums}
+.an small{font-size:18px;color:var(--muted);font-weight:700;letter-spacing:0}
+.ad{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.55}
+.cmp{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.cmp .r{display:grid;grid-template-columns:56px 1fr 48px;align-items:center;gap:12px;font-size:12.5px;color:var(--muted)}
+.track{height:12px;border-radius:7px;background:rgba(255,255,255,.05);overflow:hidden}
+.track i{display:block;height:100%;border-radius:7px}
+.spark{margin-top:16px}
+
+/* edu */
+.ed{display:grid;grid-template-columns:1fr 1.5fr;gap:16px;margin-top:50px}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cert{display:flex;gap:13px;align-items:center;padding:17px;border-radius:15px;background:var(--card);border:1px solid var(--line)}
+.cert .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(251,191,36,.08);color:var(--warn)}
+.cert b{font-size:14px;display:block}
+.cert span{font-size:12px;color:var(--muted)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;border-radius:28px;border:1px solid var(--line2);padding:56px;position:relative;overflow:hidden;background:radial-gradient(circle at 0% 0%,rgba(139,124,255,.16),transparent 45%),radial-gradient(circle at 100% 100%,rgba(34,211,238,.1),transparent 45%),var(--bg2)}
+.clist{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+.ci{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+.ci .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(139,124,255,.1);color:var(--acc)}
+.ci small{display:block;color:var(--dim);font-size:12px}
+.ci b{font-size:14.5px;font-weight:600}
+.ci .go{margin-left:auto;color:var(--dim)}
+.ph{color:var(--warn)}
+form{display:flex;flex-direction:column;gap:14px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:12.5px;color:var(--muted);font-weight:500;display:block;margin-bottom:7px}
+.inp{height:50px;border-radius:12px;background:rgba(7,8,12,.6);border:1px solid var(--line2);padding:0 15px;display:flex;align-items:center;font-size:14px;color:var(--dim)}
+.inp.f{border-color:rgba(139,124,255,.6);box-shadow:0 0 0 4px rgba(139,124,255,.12);color:var(--text)}
+.ta{height:120px;align-items:flex-start;padding-top:15px}
+footer{border-top:1px solid var(--line);margin-top:90px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;height:84px;color:var(--dim);font-size:13px}
+.cursor{position:absolute;z-index:25;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="arrowur" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="flask" viewBox="0 0 24 24"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></symbol>
+  <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+  <symbol id="grad" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+  <symbol id="pointer" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></symbol>
+</defs></svg>
+
+<!-- NAV -->
+<div style="position:relative">
+<div class="progress"></div>
+<nav>
+  <div class="wrap">
+    <div class="logo"><div class="mark">KS</div><div>Kathiresan S<small>Full-Stack · Angular · .NET</small></div></div>
+    <div class="links"><a class="on">Stack</a><a>Experience</a><a>Projects</a><a>Impact</a><a>Contact</a></div>
+    <div class="navr">
+      <div class="kbar"><svg class="i" style="width:15px;height:15px"><use href="#search"/></svg>Jump to…<kbd>Ctrl K</kbd></div>
+      <div class="iconbtn"><svg class="i"><use href="#moon"/></svg></div>
+      <a class="btn grad sm">Hire me</a>
+    </div>
+  </div>
+</nav>
+<span class="anno" style="top:80px;left:120px">scroll progress bar (top edge)</span>
+<span class="anno" style="top:80px;right:250px">Ctrl K command palette</span>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="gridbg"></div><div class="aurora au1"></div><div class="aurora au2"></div>
+  <div class="wrap">
+    <div>
+      <div class="pill"><span class="tagn"><span class="pulse"></span>Available</span>Open to Full-Stack roles</div>
+      <h1>Hi, I'm<span class="l2">Kathiresan S</span></h1>
+      <div class="role">Full-Stack Developer building with <span class="typed"><span id="typed">ASP.NET Core</span><span class="caret"></span></span></div>
+      <p class="lead">I build <b>enterprise web applications</b> end-to-end — <b>Angular</b> frontends, <b>Node.js</b> &amp; <b>ASP.NET Core</b> APIs, and secure role-based data flows. <b>4 years</b> shipping HR &amp; compliance platforms used by <b>500+ users</b>.</p>
+      <div class="trio">
+        <span class="tchip"><span class="b" style="background:var(--ng)">NG</span>Angular 12–17</span>
+        <span class="tchip"><span class="b" style="background:var(--net)">C#</span>ASP.NET Core</span>
+        <span class="tchip"><span class="b" style="background:#3c873a">JS</span>Node.js</span>
+      </div>
+      <div class="ctas">
+        <a class="btn primary">View Projects <svg class="i"><use href="#arrow"/></svg></a>
+        <a class="btn ghost"><svg class="i"><use href="#download"/></svg>Download Resume</a>
+      </div>
+      <div class="socials">
+        <span><svg class="i"><use href="#github"/></svg></span><span><svg class="i"><use href="#linkedin"/></svg></span><span><svg class="i"><use href="#mail"/></svg></span>
+        <em>kathir4847@gmail.com</em>
+      </div>
+    </div>
+
+    <!-- architecture visual -->
+    <div style="position:relative">
+      <div class="arch">
+        <div class="ahead"><span class="live"><span class="pulse"></span>LIVE</span><span class="mono">request-flow.ts</span><span class="req"><span class="m">GET</span> /api/employees → <b>200 OK</b></span></div>
+        <div class="stage">
+          <span class="tier" style="top:6px;left:0">CLIENT</span>
+          <span class="tier" style="top:150px;left:0">API LAYER</span>
+          <span class="tier" style="top:300px;left:0">DATA</span>
+          <svg class="wires" width="560" height="430" viewBox="0 0 560 430">
+            <defs>
+              <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset="1" stop-color="#9b6bff"/></linearGradient>
+              <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset="1" stop-color="#5fd068"/></linearGradient>
+              <linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b6bff"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+              <linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd068"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g fill="none" stroke-width="1.5" opacity=".55">
+              <path id="p1" d="M280 84 C280 140,150 120,150 176" stroke="url(#gA)"/>
+              <path id="p2" d="M280 84 C280 140,410 120,410 176" stroke="url(#gB)"/>
+              <path id="p3" d="M150 236 C150 290,80 290,80 330" stroke="url(#gC)"/>
+              <path id="p4" d="M150 236 C150 290,210 290,210 330" stroke="url(#gC)"/>
+              <path id="p5" d="M410 236 C410 290,340 290,340 330" stroke="url(#gD)"/>
+              <path id="p6" d="M410 236 C410 290,470 290,470 330" stroke="url(#gD)"/>
+            </g>
+            <g fill="none" stroke-width="2.5" stroke-dasharray="14 260" stroke-linecap="round" filter="url(#glow)">
+              <use href="#p1" stroke="#c4b5fd"><animate attributeName="stroke-dashoffset" from="274" to="0" dur="2.2s" repeatCount="indefinite"/></use>
+              <use href="#p2" stroke="#86efac"><animate attributeName="stroke-dashoffset" from="274" to="0" dur="2.2s" begin=".6s" repeatCount="indefinite"/></use>
+              <use href="#p3" stroke="#7dd3fc"><animate attributeName="stroke-dashoffset" from="274" to="0" dur="2s" begin=".9s" repeatCount="indefinite"/></use>
+              <use href="#p4" stroke="#7dd3fc"><animate attributeName="stroke-dashoffset" from="274" to="0" dur="2s" begin="1.3s" repeatCount="indefinite"/></use>
+              <use href="#p5" stroke="#7dd3fc"><animate attributeName="stroke-dashoffset" from="274" to="0" dur="2s" begin="1.6s" repeatCount="indefinite"/></use>
+              <use href="#p6" stroke="#7dd3fc"><animate attributeName="stroke-dashoffset" from="274" to="0" dur="2s" begin="2s" repeatCount="indefinite"/></use>
+            </g>
+            <g filter="url(#glow)">
+              <circle r="4" fill="#fff"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+              <circle r="4" fill="#fff"><animateMotion dur="2.2s" begin=".6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+              <circle r="3" fill="#7dd3fc"><animateMotion dur="2s" begin=".3s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+              <circle r="3" fill="#7dd3fc"><animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+            </g>
+          </svg>
+          <!-- nodes -->
+          <div class="node glow-ng" style="left:178px;top:26px;width:204px"><span class="b" style="background:var(--ng)">NG</span><div><b>Angular 18 SPA</b><small>RxJS · NgRx · Guards</small></div></div>
+          <div class="node glow-net" style="left:52px;top:176px;width:196px"><span class="b" style="background:var(--net)">C#</span><div><b>ASP.NET Core API</b><small>EF Core · LINQ · DI</small></div></div>
+          <div class="node glow-node" style="left:312px;top:176px;width:196px"><span class="b" style="background:#3c873a">JS</span><div><b>Node.js / Express</b><small>TypeScript · REST</small></div></div>
+          <div class="dbn" style="left:21px;top:330px">SQL Server<small>EF Core</small></div>
+          <div class="dbn" style="left:151px;top:330px">MySQL<small>queries</small></div>
+          <div class="dbn" style="left:281px;top:330px">MongoDB<small>documents</small></div>
+          <div class="dbn" style="left:411px;top:330px">Redis<small>caching</small></div>
+          <span class="wlabel" style="left:150px;top:116px"><svg class="i" style="width:11px;height:11px"><use href="#lock"/></svg>Bearer JWT · role claims</span>
+          <span class="wlabel" style="left:330px;top:116px;color:#86efac"><svg class="i" style="width:11px;height:11px"><use href="#shield"/></svg>RBAC · 5 tiers</span>
+        </div>
+      </div>
+      <div class="float" style="top:-62px;right:20px"><div class="ic" style="background:rgba(52,211,153,.12);color:var(--ok)"><svg class="i"><use href="#zap"/></svg></div><div><b>6s → &lt;2s</b><span>Page load · 67% faster</span></div></div>
+      <div class="float" style="bottom:-28px;left:-44px;animation-delay:-2.5s"><div class="ic" style="background:rgba(139,124,255,.14);color:var(--acc)"><svg class="i"><use href="#gauge"/></svg></div><div><b>54 → 81</b><span>Lighthouse score</span></div></div>
+      <span class="anno" style="bottom:-62px;right:0">request packets flow Angular → API → DB</span>
+    </div>
+  </div>
+  <span class="anno" style="top:128px;left:300px">role line types &amp; cycles: Angular · ASP.NET Core · Node.js</span>
+</header>
+
+<!-- MARQUEE -->
+<div class="marq"><div class="mtrack" id="mq"></div></div>
+
+<!-- STATS -->
+<div class="wrap" style="position:relative">
+  <div class="stats">
+    <div class="stat"><b><span class="cnt" data-to="4">4</span><em>+</em></b><p>Years full-stack experience</p></div>
+    <div class="stat"><b><span class="cnt" data-to="20">20</span><em>+</em></b><p>REST API endpoints in production</p></div>
+    <div class="stat"><b><span class="cnt" data-to="20">20</span><em>+</em></b><p>Reusable Angular components</p></div>
+    <div class="stat"><b><span class="cnt" data-to="500">500</span><em>+</em></b><p>Active users on RBAC-secured apps</p></div>
+    <div class="stat"><b><span class="cnt" data-to="11">11</span></b><p>Production releases, &lt;5% defects</p></div>
+  </div>
+  <span class="anno" style="bottom:6px;right:0">counters count up on scroll-in</span>
+</div>
+
+<!-- STACK BENTO -->
+<section style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">01 · The stack, explained</span>
+        <h2>One developer. <span class="m">Three layers.</span><br/>Angular · .NET · Node.js</h2>
+      </div>
+      <p class="sub" style="max-width:420px">How I use each technology — what's running in production, and what I've built hands-on.</p>
+    </div>
+
+    <div class="bento">
+      <!-- Angular -->
+      <div class="card s3">
+        <div class="cardh"><span class="b" style="background:var(--ng)">NG</span><div><h3>Angular Frontend</h3><small>Angular 12–17 · TypeScript · RxJS · NgRx</small></div><span class="badge prod">PRODUCTION · 4 YRS</span></div>
+        <p class="cp">Reusable component libraries, reactive forms with custom validators, and performance tuning with lazy loading, virtual scrolling and OnPush change detection.</p>
+        <div class="code"><span class="at">@Component</span>({ changeDetection: <span class="ty">ChangeDetectionStrategy</span>.OnPush })<br/><span class="k">export class</span> <span class="ty">EmployeeTableComponent</span> {<br/>&nbsp;&nbsp;rows$ = <span class="k">this</span>.store.<span class="fn">select</span>(<span class="fn">selectEmployees</span>);&nbsp;<span class="cm">// NgRx</span><br/>}</div>
+        <div class="metric"><div><b style="color:var(--ng)">−35%</b><span>code duplication</span></div><div><b>~50%</b><span>fewer re-renders</span></div><div><b>−45%</b><span>form errors</span></div></div>
+      </div>
+      <!-- .NET -->
+      <div class="card s3 spot" style="--x:70%;--y:30%">
+        <div class="cardh"><span class="b" style="background:var(--net)">C#</span><div><h3>ASP.NET Core Web API</h3><small>C# · EF Core · LINQ · SQL Server</small></div><span class="badge hands">HANDS-ON PROJECT</span></div>
+        <p class="cp">Clean layered APIs with dependency injection, middleware, global exception handling, structured logging with ILogger, and DTOs with model validation.</p>
+        <div class="layers">
+          <div class="layer">Controller<small>[ApiController]</small></div><span class="arr">→</span>
+          <div class="layer hl">Service<small>business logic</small></div><span class="arr">→</span>
+          <div class="layer">Repository<small>EF Core + LINQ</small></div><span class="arr">→</span>
+          <div class="layer">SQL Server<small>database</small></div>
+        </div>
+        <div class="tags"><span class="tag">Dependency Injection</span><span class="tag">Middleware</span><span class="tag">JWT + Claims</span><span class="tag">DTOs</span><span class="tag">ILogger</span><span class="tag">Repository Pattern</span></div>
+        <svg class="i cursor" style="left:68%;top:27%;width:22px;height:22px;fill:#fff;stroke:#07080c;stroke-width:1.2"><use href="#pointer"/></svg>
+        <span class="anno" style="bottom:12px;right:14px">spotlight follows cursor</span>
+      </div>
+      <!-- Node -->
+      <div class="card s2">
+        <div class="cardh"><span class="b" style="background:#3c873a">JS</span><div><h3>Node.js APIs</h3><small>Express · TypeScript · OOP</small></div></div>
+        <span class="badge prod" style="display:inline-block;margin-top:14px">PRODUCTION</span>
+        <p class="cp">20+ RESTful endpoints following clean architecture, backing 3 enterprise compliance modules.</p>
+        <div class="eps">
+          <div class="ep"><span class="mt get">GET</span>/compliance/:id<svg class="i lock" style="width:13px;height:13px"><use href="#lock"/></svg></div>
+          <div class="ep"><span class="mt post">POST</span>/compliance<svg class="i lock" style="width:13px;height:13px"><use href="#lock"/></svg></div>
+        </div>
+        <p style="font-size:11px;color:var(--dim);margin-top:8px">Routes illustrative</p>
+      </div>
+      <!-- RBAC -->
+      <div class="card s2">
+        <div class="cardh"><span class="b" style="background:linear-gradient(135deg,var(--warn),#f97316);color:#07080c"><svg class="i"><use href="#shield"/></svg></span><div><h3>Security &amp; RBAC</h3><small>JWT · Claims · Guards</small></div></div>
+        <p class="cp">Role-based access with 5 permission tiers, securing both API routes and Angular UI modules.</p>
+        <div class="an" style="font-size:36px">500<small>+ users</small></div>
+        <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+        <p style="font:11px 'JetBrains Mono';color:var(--dim);margin-top:8px">5 permission tiers</p>
+      </div>
+      <!-- Data -->
+      <div class="card s2">
+        <div class="cardh"><span class="b" style="background:var(--db)"><svg class="i"><use href="#db"/></svg></span><div><h3>Data Layer</h3><small>SQL &amp; NoSQL</small></div></div>
+        <p class="cp">Backend queries optimized for <b style="color:var(--text)">10,000+ record</b> datasets.</p>
+        <div class="tags"><span class="tag">SQL Server</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">EF Core</span><span class="tag">LINQ</span></div>
+      </div>
+      <!-- DevOps -->
+      <div class="card s4">
+        <div class="cardh"><span class="b" style="background:#e11d48"><svg class="i"><use href="#rocket"/></svg></span><div><h3>CI/CD &amp; Cloud</h3><small>Jenkins · GitHub Actions · Docker · AWS EC2, S3, Lambda</small></div><span class="badge prod">−40% RELEASE CYCLE</span></div>
+        <div class="pipe">
+          <div class="stage-b"><b><svg class="i ok" style="width:15px;height:15px"><use href="#check"/></svg>Build</b><small>ng build · tsc</small><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="stage-b"><b><svg class="i ok" style="width:15px;height:15px"><use href="#check"/></svg>Test</b><small>Jasmine · Karma · 80%+</small><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="stage-b run"><b><svg class="i" style="width:15px;height:15px;color:var(--acc2)"><use href="#loader"/></svg>Deploy</b><small>Jenkins pipeline</small><div class="bar"><i></i></div></div>
+        </div>
+        <span class="anno" style="top:16px;right:200px">pipeline stages run in sequence</span>
+      </div>
+      <!-- Testing -->
+      <div class="card s2" style="display:flex;gap:18px;align-items:center">
+        <div class="ring"><svg width="108" height="108"><circle cx="54" cy="54" r="46" stroke="rgba(255,255,255,.06)" stroke-width="9" fill="none"/><circle cx="54" cy="54" r="46" stroke="url(#rg)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="58"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#8b7cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg><div class="v"><div>80%+<small>coverage</small></div></div></div>
+        <div><h3 style="font-size:17px">Test-Driven</h3><p class="cp" style="margin-top:6px">Jasmine, Karma, Jest &amp; Postman for API contracts.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="head-row">
+      <div><span class="eyebrow">02 · Featured projects</span><h2>Built, shipped <span class="m">&amp; measured.</span></h2></div>
+      <span class="pnote"><svg class="i" style="width:15px;height:15px"><use href="#award"/></svg>Work case-study titles &amp; repo links pending your confirmation</span>
+    </div>
+
+    <div class="card feat">
+      <div class="l">
+        <span class="badge hands" style="margin:0">ASP.NET CORE · HANDS-ON PROJECT</span>
+        <h3>Employee Management Web API</h3>
+        <p class="cp" style="font-size:15px">A RESTful CRUD API for employee management, organized into controller, service and repository layers, with secure role-based authorization.</p>
+        <ul class="pts">
+          <li><b>EF Core + SQL Server</b> with LINQ for data retrieval and updates</li>
+          <li><b>JWT authentication</b> with user claims and role-based policies</li>
+          <li><b>DI &amp; middleware</b> — global exception handling, structured logging with ILogger</li>
+          <li><b>DTOs &amp; model validation</b> for clean request/response contracts</li>
+        </ul>
+        <div class="stack"><span>C#</span><span>ASP.NET Core</span><span>EF Core</span><span>LINQ</span><span>SQL Server</span><span>JWT</span></div>
+        <div style="display:flex;gap:10px;margin-top:26px"><a class="btn ghost sm"><svg class="i" style="width:16px;height:16px"><use href="#github"/></svg>Source code</a><a class="btn ghost sm">Architecture <svg class="i" style="width:15px;height:15px"><use href="#arrowur"/></svg></a></div>
+      </div>
+      <div class="r">
+        <div class="swag">
+          <div class="top"><i></i><i></i><i></i><span style="margin-left:8px">EmployeeManagement.API · v1</span><span style="margin-left:auto;color:var(--warn);display:flex;align-items:center;gap:5px"><svg class="i" style="width:12px;height:12px"><use href="#lock"/></svg>Authorize</span></div>
+          <div class="body">
+            <div class="eps" style="margin-top:0">
+              <div class="ep"><span class="mt get">GET</span>/api/employees<svg class="i lock" style="width:13px;height:13px"><use href="#lock"/></svg></div>
+              <div class="ep" style="border-color:rgba(56,189,248,.35)"><span class="mt get">GET</span>/api/employees/{id}<svg class="i lock" style="width:13px;height:13px"><use href="#lock"/></svg></div>
+              <div class="ep"><span class="mt post">POST</span>/api/employees<svg class="i lock" style="width:13px;height:13px"><use href="#lock"/></svg></div>
+              <div class="ep"><span class="mt put">PUT</span>/api/employees/{id}<svg class="i lock" style="width:13px;height:13px"><use href="#lock"/></svg></div>
+              <div class="ep"><span class="mt del">DELETE</span>/api/employees/{id}<svg class="i lock" style="width:13px;height:13px"><use href="#lock"/></svg></div>
+            </div>
+            <div class="resp"><span style="color:var(--ok)">200 OK</span> · application/json<br/>{ <span class="st">"id"</span>: 1, <span class="st">"name"</span>: <span class="st">"…"</span>, <span class="st">"department"</span>: <span class="st">"…"</span>, <span class="st">"role"</span>: <span class="st">"…"</span> }</div>
+          </div>
+        </div>
+        <div class="code" style="margin-top:14px"><span class="at">[Authorize(Roles = "Admin")]</span><br/><span class="at">[HttpDelete("{id}")]</span><br/><span class="k">public async</span> <span class="ty">Task</span>&lt;<span class="ty">IActionResult</span>&gt; <span class="fn">Delete</span>(<span class="k">int</span> id) =&gt; ...</div>
+        <p style="font-size:11px;color:var(--dim);margin-top:8px">Routes &amp; snippets illustrate the CRUD + JWT design described in the resume.</p>
+      </div>
+    </div>
+
+    <div class="pgrid">
+      <div class="card pc">
+        <div class="pv" style="background:radial-gradient(circle at 80% 0%,rgba(255,59,92,.15),transparent 60%),#0b0c12">
+          <div style="display:flex;gap:8px"><span class="blk" style="width:24%;height:30px;border-radius:7px;background:#161a24;border:1px solid var(--line)"></span><span class="blk" style="width:24%;height:30px;border-radius:7px;background:#161a24;border:1px solid var(--line)"></span><span class="blk" style="width:24%;height:30px;border-radius:7px;background:#161a24;border:1px solid var(--line)"></span></div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:9px"><span class="blk" style="width:90%"></span><span class="blk" style="width:76%"></span><span class="blk" style="width:84%;background:rgba(255,59,92,.35)"></span><span class="blk" style="width:70%"></span></div>
+        </div>
+        <div class="ptag">Aparajitha · Angular 15 + Node.js</div>
+        <h4>Enterprise Compliance Modules</h4>
+        <p class="cp" style="margin-top:8px">3 modules delivered end-to-end for 500+ users, with RBAC and data optimized for 10,000+ records.</p>
+        <div class="metric"><div><b style="color:var(--ok)">67%</b><span>faster load</span></div><div><b>20+</b><span>APIs</span></div></div>
+      </div>
+      <div class="card pc">
+        <div class="pv" style="background:radial-gradient(circle at 20% 0%,rgba(34,211,238,.14),transparent 60%),#0b0c12">
+          <span class="blk" style="width:40%"></span>
+          <div class="bars"><i style="height:45%"></i><i style="height:70%;animation-delay:-.5s"></i><i style="height:55%;animation-delay:-1s"></i><i style="height:85%;animation-delay:-1.5s"></i><i style="height:62%;animation-delay:-2s"></i><i style="height:95%;animation-delay:-.8s"></i><i style="height:74%;animation-delay:-1.2s"></i><i style="height:58%;animation-delay:-.3s"></i></div>
+        </div>
+        <div class="ptag">Ruah Tech · Angular + Chart.js</div>
+        <h4>Real-Time Business Dashboards</h4>
+        <p class="cp" style="margin-top:8px">3 responsive dashboards integrating HR, Compliance, Payroll &amp; Reports APIs for 200+ users.</p>
+        <div class="metric"><div><b style="color:var(--acc2)">−60%</b><span>manual entry</span></div><div><b>200+</b><span>users</span></div></div>
+      </div>
+      <div class="card pc">
+        <div class="pv" style="background:radial-gradient(circle at 50% 0%,rgba(139,124,255,.16),transparent 60%),#0b0c12;display:flex;align-items:center;justify-content:center;gap:18px">
+          <div style="text-align:center"><div class="mono" style="font-size:10px;color:var(--dim)">AngularJS</div><div style="font-size:34px;font-weight:900;color:#f87171">54</div></div>
+          <svg class="i" style="width:26px;height:26px;color:var(--acc)"><use href="#arrow"/></svg>
+          <div style="text-align:center"><div class="mono" style="font-size:10px;color:var(--dim)">Angular 15</div><div style="font-size:34px;font-weight:900;color:var(--ok)">81</div></div>
+        </div>
+        <div class="ptag">Aparajitha · Modernization</div>
+        <h4>AngularJS → Angular 15 Migration</h4>
+        <p class="cp" style="margin-top:8px">Contributed to migrating legacy AngularJS modules — smaller bundles, better Lighthouse scores.</p>
+        <div class="metric"><div><b style="color:var(--acc)">+27</b><span>Lighthouse pts</span></div><div><b>−28%</b><span>bundle</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <span class="eyebrow">03 · Experience</span>
+    <h2>4 years, 2 companies, <span class="m">enterprise scale.</span></h2>
+    <div class="exp">
+      <div class="side">
+        <div class="card"><div class="al">Currently</div><div style="font-size:17px;font-weight:700;margin-top:10px">Software Engineer (Full-Stack)</div><div style="color:var(--acc);font-size:14px;margin-top:4px;font-weight:600">Aparajitha Corporate Services</div><div style="font:12px 'JetBrains Mono';color:var(--muted);margin-top:10px">Madurai · since Dec 2023</div></div>
+        <div class="card"><div class="al">Domains</div><div class="tags"><span class="tag">HR</span><span class="tag">Compliance</span><span class="tag">Payroll</span><span class="tag">Reports</span><span class="tag">Enterprise</span></div></div>
+        <div class="card"><div class="al">Ways of working</div><div class="tags"><span class="tag">Agile / Scrum</span><span class="tag">Code Reviews</span><span class="tag">Clean Code</span><span class="tag">API Docs</span><span class="tag">Mentoring</span></div></div>
+      </div>
+      <div class="tl">
+        <span class="anno" style="left:-30px;top:-34px">timeline line fills as you scroll</span>
+        <div class="job">
+          <div class="nd"></div>
+          <div class="card" style="padding:28px 30px">
+            <div class="jt"><div><h3>Software Engineer (Full-Stack)</h3><div class="co">Aparajitha Corporate Services Pvt. Ltd. · Madurai</div></div><div class="when">Dec 2023 — Present<br/><span class="now">● Current</span></div></div>
+            <ul class="pts">
+              <li>Delivered <b>3 enterprise compliance modules</b> end-to-end with Angular 15 and Node.js/TypeScript.</li>
+              <li>Built <b>20+ REST API endpoints</b> (Node.js/Express) and <b>20+ reusable Angular components</b>, cutting duplication by <b>~35%</b>.</li>
+              <li>Implemented <b>role-based access control</b> for 5 permission tiers across API routes and UI for <b>500+ users</b>.</li>
+              <li>Reduced page load from <b>6s to under 2s</b> with query optimization, virtual scrolling and lazy loading.</li>
+              <li>Jenkins CI/CD cut release cycle time by <b>40%</b>; maintained <b>80%+</b> unit test coverage.</li>
+              <li>Contributed to the <b>AngularJS → Angular 15</b> migration (bundle −28%, Lighthouse 54 → 81); supported &amp; mentored <b>2 junior developers</b>.</li>
+            </ul>
+            <div class="stack"><span>Angular 15</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>Jenkins</span><span>Jasmine/Karma</span></div>
+          </div>
+        </div>
+        <div class="job past">
+          <div class="nd"></div>
+          <div class="card" style="padding:28px 30px">
+            <div class="jt"><div><h3>Junior Software Engineer (Full-Stack)</h3><div class="co">Ruah Tech Solutions · Chennai</div></div><div class="when">Oct 2022 — Dec 2023</div></div>
+            <ul class="pts">
+              <li>Built <b>3 responsive Angular dashboards</b> with real-time Chart.js visualizations for <b>200+ users</b>.</li>
+              <li>Integrated REST APIs for <b>4 business modules</b> (HR, Compliance, Payroll, Reports), reducing manual data entry by <b>60%</b>.</li>
+              <li>Reactive forms with custom validators cut submission errors by <b>45%</b>; OnPush reduced re-renders by <b>~50%</b>.</li>
+              <li>Unit &amp; integration tests with Jasmine/Karma; validated API contracts with Postman; contributed to <b>6 major releases</b>.</li>
+            </ul>
+            <div class="stack"><span>Angular</span><span>TypeScript</span><span>Chart.js</span><span>Angular Material</span><span>Postman</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <span class="eyebrow">04 · Impact in numbers</span>
+    <h2>Measurable results, <span class="m">not just skills.</span></h2>
+    <div class="imp">
+      <div class="card wide">
+        <div class="al">Page load time</div>
+        <div class="an">67%<small> faster</small></div>
+        <div class="cmp">
+          <div class="r"><span>Before</span><div class="track"><i style="width:100%;background:linear-gradient(90deg,#f87171,#fb923c)"></i></div><span class="mono">6.0s</span></div>
+          <div class="r"><span>After</span><div class="track"><i style="width:32%;background:linear-gradient(90deg,var(--acc),var(--acc2))"></i></div><span class="mono">&lt;2s</span></div>
+        </div>
+      </div>
+      <div class="card wide" style="display:flex;align-items:center;gap:26px">
+        <div class="ring"><svg width="108" height="108"><circle cx="54" cy="54" r="46" stroke="rgba(255,255,255,.06)" stroke-width="9" fill="none"/><circle cx="54" cy="54" r="46" stroke="#f87171" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="133"/></svg><div class="v"><div>54<small>before</small></div></div></div>
+        <svg class="i" style="width:26px;height:26px;color:var(--dim)"><use href="#arrow"/></svg>
+        <div class="ring"><svg width="108" height="108"><circle cx="54" cy="54" r="46" stroke="rgba(255,255,255,.06)" stroke-width="9" fill="none"/><circle cx="54" cy="54" r="46" stroke="#34d399" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="55"/></svg><div class="v"><div>81<small>after</small></div></div></div>
+        <div><div class="al">Lighthouse score</div><div class="an" style="font-size:38px">+27<small> pts</small></div><div class="ad">Angular 15 migration · bundle −28%</div></div>
+      </div>
+      <div class="card"><div class="al">Release cycle</div><div class="an" style="color:var(--acc2)">−40%</div><div class="ad">Jenkins CI/CD automation</div></div>
+      <div class="card"><div class="al">Manual data entry</div><div class="an">−60%</div><div class="ad">4 business modules integrated</div></div>
+      <div class="card"><div class="al">Form errors</div><div class="an">−45%</div><div class="ad">Reactive forms + custom validators</div></div>
+      <div class="card"><div class="al">Post-release defects</div><div class="an" style="color:var(--ok)">&lt;5%</div><div class="ad">Across 11 on-schedule releases</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <span class="eyebrow">05 · Education &amp; certifications</span>
+    <div class="ed">
+      <div class="card" style="background:radial-gradient(circle at 0% 0%,rgba(139,124,255,.14),transparent 55%),var(--card)">
+        <div style="width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(139,124,255,.12);color:var(--acc)"><svg class="i" style="width:22px;height:22px"><use href="#grad"/></svg></div>
+        <h3 style="font-size:22px;margin-top:20px">Bachelor of Engineering</h3>
+        <p class="cp" style="margin-top:6px">Mechanical Engineering · Anna University Affiliated College · 2019</p>
+        <div class="tags"><span class="tag">English</span><span class="tag">Tamil</span></div>
+      </div>
+      <div class="certs">
+        <div class="cert"><div class="ic"><svg class="i"><use href="#award"/></svg></div><div><b>Angular (Intermediate)</b><span>HackerRank</span></div></div>
+        <div class="cert"><div class="ic"><svg class="i"><use href="#award"/></svg></div><div><b>Angular (Basic)</b><span>HackerRank</span></div></div>
+        <div class="cert"><div class="ic"><svg class="i"><use href="#award"/></svg></div><div><b>Angular — The Complete Guide</b><span>Udemy · 2022</span></div></div>
+        <div class="cert"><div class="ic"><svg class="i"><use href="#award"/></svg></div><div><b>TypeScript Deep Dive</b><span>Online · 2023</span></div></div>
+        <div class="cert" style="grid-column:span 2"><div class="ic"><svg class="i"><use href="#award"/></svg></div><div><b>Git &amp; GitHub — Professional</b><span>Coursera · 2022</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section style="padding-top:10px;padding-bottom:0">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <span class="eyebrow">06 · Contact</span>
+        <h2>Let's build your next <span style="background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent">full-stack</span> product.</h2>
+        <p class="sub">Open to Angular, .NET and Node.js full-stack roles.</p>
+        <div class="clist">
+          <div class="ci"><div class="ic"><svg class="i"><use href="#mail"/></svg></div><div><small>Email</small><b>kathir4847@gmail.com</b></div><svg class="i go"><use href="#arrowur"/></svg></div>
+          <div class="ci"><div class="ic"><svg class="i"><use href="#linkedin"/></svg></div><div><small>LinkedIn</small><b>linkedin.com/in/<span class="ph">your-handle</span></b></div><svg class="i go"><use href="#arrowur"/></svg></div>
+          <div class="ci"><div class="ic"><svg class="i"><use href="#github"/></svg></div><div><small>GitHub</small><b>github.com/<span class="ph">your-handle</span></b></div><svg class="i go"><use href="#arrowur"/></svg></div>
+        </div>
+      </div>
+      <form>
+        <div class="fr"><div><label>Name</label><div class="inp">Your name</div></div><div><label>Email</label><div class="inp f">recruiter@company.com<span class="caret" style="height:17px"></span></div></div></div>
+        <div><label>Subject</label><div class="inp">Full-Stack Developer (Angular / .NET) role</div></div>
+        <div><label>Message</label><div class="inp ta">Hi Kathiresan, we'd love to talk about…</div></div>
+        <a class="btn grad" style="justify-content:center;height:52px">Send Message <svg class="i"><use href="#send"/></svg></a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Kathiresan S · Next.js · TypeScript · Tailwind CSS · Framer Motion</span><span class="mono" style="font-size:12px">Press <b style="color:var(--muted)">Ctrl K</b> to navigate</span></div></footer>
+
+<script>
+  // marquee
+  const items=[["Angular","#ff3b5c"],["TypeScript","#3b82f6"],["RxJS","#ec4899"],["NgRx","#a855f7"],["C#","#9b6bff"],["ASP.NET Core","#9b6bff"],["Entity Framework Core","#9b6bff"],["LINQ","#9b6bff"],["Node.js","#5fd068"],["Express.js","#a3a3a3"],["SQL Server","#38bdf8"],["MySQL","#38bdf8"],["MongoDB","#22c55e"],["Redis","#ef4444"],["JWT","#fbbf24"],["Jenkins","#f97316"],["Docker","#0ea5e9"],["AWS","#f59e0b"],["Jasmine","#8b5cf6"],["Jest","#c2410c"]];
+  const html=items.map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
+  document.getElementById("mq").innerHTML=html+html;
+  const still=location.hash==="#still";
+  // typing effect
+  if(!still){
+    const words=["Angular","ASP.NET Core","Node.js"],el=document.getElementById("typed");let w=0,i=0,del=false;
+    el.textContent="";
+    (function tick(){const word=words[w];
+      if(!del){i++;el.textContent=word.slice(0,i);if(i===word.length){del=true;return setTimeout(tick,1300)}}
+      else{i--;el.textContent=word.slice(0,i);if(i===0){del=false;w=(w+1)%words.length}}
+      setTimeout(tick,del?45:95)})();
+    // counters
+    document.querySelectorAll(".cnt").forEach(e=>{const to=+e.dataset.to,d=1600;let el=0;e.textContent=0;
+      (function f(){el+=40;const p=Math.min(1,el/d);e.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)setTimeout(f,40)})()});
+  }
+</script>
+</body>
+</html>
