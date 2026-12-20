@@ -32,7 +32,7 @@ export const profile = {
   role: "Full-Stack Developer",
   typingWords: ["Angular", "ASP.NET Core", "Node.js"],
   location: "Madurai, Tamil Nadu, India",
-  shortLocation: "Madurai, India",
+  shortLocation: "",
   email: "kathir4847@gmail.com",
   // TODO(Kathiresan): add your profile URLs. Links stay hidden everywhere while these are empty.
   github: "",
